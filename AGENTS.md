@@ -258,7 +258,7 @@ pre-commit run eslint            # Frontend linting
 
 ## Platform-Specific Instructions
 
-- **[CLAUDE.md](CLAUDE.md)** - For Claude/Anthropic tools
+- **[AGENTS.md](AGENTS.md)** - For Claude/Anthropic tools
 - **[.github/copilot-instructions.md](.github/copilot-instructions.md)** - For GitHub Copilot  
 - **[GEMINI.md](GEMINI.md)** - For Google Gemini tools
 - **[GPT.md](GPT.md)** - For OpenAI/ChatGPT tools
@@ -267,3 +267,10 @@ pre-commit run eslint            # Frontend linting
 ---
 
 **LLM Note**: This codebase is actively modernizing toward full TypeScript and type safety. Always run `pre-commit run` to validate changes. Follow the ongoing refactors section to avoid deprecated patterns.
+
+## Agent configuration files
+
+- Keep shared instructions in `AGENTS.md` at the root and in subdirectories. Keep only `@AGENTS.md` and any Claude-specific imports in `CLAUDE.md`.
+- Create skills in `.agents/skills/<name>/SKILL.md`. Use a symlink from `.claude/skills` to `../.agents/skills`. Write new commands as skills.
+- Check the combined size of instructions from the root to the working directory. If it exceeds the default 32 KiB, raise `project_doc_max_bytes` in the trusted project's `.codex/config.toml` or split the instructions.
+- Codex does not load Claude-specific agents (`.claude/agents`), hooks, settings, or `.mcp.json`. Put rules for both tools in `AGENTS.md` or a skill.
