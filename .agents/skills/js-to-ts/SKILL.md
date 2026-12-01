@@ -1,3 +1,8 @@
+---
+name: js-to-ts
+description: "Migrate a Superset JavaScript file and its tests to TypeScript."
+---
+
 # JavaScript to TypeScript Migration Command
 
 ## Usage
